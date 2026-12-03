@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>River Runner</title></head>
+<body style="background:#062a3a">
+<canvas id="game" width="480" height="320"></canvas>
+<script>
+const c = document.getElementById('game'), x = c.getContext('2d');
+let px = 230;
+addEventListener('keydown', e => { if (e.code === 'ArrowLeft') px -= 20; if (e.code === 'ArrowRight') px += 20; });
+(function loop(){
+  x.fillStyle = '#0a4d68'; x.fillRect(0,0,480,320);
+  x.fillStyle = '#ffd166'; x.fillRect(px, 280, 24, 16);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
